@@ -613,3 +613,111 @@
     transform: rotate(-90deg);
   }
 }
+
+/* Dark Mode Styles */
+[data-theme="dark"] .emotion-sidebar {
+  /* Section titles */
+  .section-title {
+    color: var(--text-primary);
+  }
+
+  /* Header */
+  .emotion-sidebar-header h3 {
+    color: var(--text-primary);
+    background: linear-gradient(
+      135deg,
+      var(--sage-primary),
+      var(--sage-secondary)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Current Emotion */
+  .current-emotion-text {
+    color: var(--text-primary) !important;
+  }
+
+  .current-emotion-confidence {
+    color: var(--text-secondary) !important;
+  }
+
+  /* History items */
+  .emotion-item {
+    .emotion-label {
+      color: var(--text-primary) !important;
+    }
+
+    .emotion-confidence {
+      color: var(--text-secondary) !important;
+    }
+
+    .emotion-timestamp {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  /* Insights text */
+  .insight-text {
+    color: var(--text-primary) !important;
+  }
+
+  .insight-subtitle {
+    color: var(--text-secondary) !important;
+  }
+
+  /* Wellness tips */
+  .wellness-tip {
+    color: var(--text-primary) !important;
+  }
+
+  .tip-text {
+    color: var(--text-secondary) !important;
+  }
+
+  /* All text elements with hardcoded dark colors */
+  .emotion-description,
+  .emotion-metrics,
+  .conversation-summary,
+  .recommendation-text {
+    color: var(--text-primary) !important;
+  }
+
+  .secondary-text,
+  .metadata-text,
+  .helper-text {
+    color: var(--text-secondary) !important;
+  }
+}
+
+/* Dark Mode - Override specific hardcoded colors */
+[data-theme="dark"] .emotion-sidebar {
+  /* Override all specific rgba values found */
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .emotion-sidebar * {
+  /* Force override for deeply nested elements */
+  &:not(.emotion-sidebar-header h3) {
+    color: var(--text-primary);
+  }
+}
+
+[data-theme="dark"] .emotion-sidebar .section-title,
+[data-theme="dark"] .emotion-sidebar [style*="color: rgba(0, 0, 0"],
+[data-theme="dark"] .emotion-sidebar .current-emotion-text,
+[data-theme="dark"] .emotion-sidebar .emotion-label,
+[data-theme="dark"] .emotion-sidebar .insight-text,
+[data-theme="dark"] .emotion-sidebar .wellness-tip,
+[data-theme="dark"] .emotion-sidebar .emotion-description {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .emotion-sidebar .current-emotion-confidence,
+[data-theme="dark"] .emotion-sidebar .emotion-confidence,
+[data-theme="dark"] .emotion-sidebar .emotion-timestamp,
+[data-theme="dark"] .emotion-sidebar .tip-text,
+[data-theme="dark"] .emotion-sidebar .secondary-text {
+  color: var(--text-secondary) !important;
+}

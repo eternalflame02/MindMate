@@ -29,11 +29,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   enableWebSocket = false,
 }) => {
   // Use the MindMate hook for backend integration
-  const { conversation, currentEmotion, isLoading, error, sendMessage } =
-    useMindMate({
-      enableWebSocket,
-      enableEmotionAnalysis: true,
-    });
+  const {
+    conversation,
+    currentEmotion,
+    isLoading,
+    error,
+    sendMessage,
+    clearConversation,
+  } = useMindMate({
+    enableWebSocket,
+    enableEmotionAnalysis: true,
+  });
 
   const [inputValue, setInputValue] = useState("");
   const [showSoundscapes, setShowSoundscapes] = useState(false);
@@ -124,6 +130,21 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     }
   };
 
+  const handleResetConversation = () => {
+    if (
+      window.confirm(
+        "Are you sure you want to clear the entire conversation? This action cannot be undone."
+      )
+    ) {
+      clearConversation();
+      setInputValue("");
+      // Focus input after reset
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 100);
+    }
+  };
+
   return (
     <div className="chat-interface">
       <div className="chat-container glass-effect">
@@ -151,6 +172,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               title="Background Soundscapes"
             >
               🎵
+            </button>
+            <button
+              className="reset-trigger"
+              onClick={handleResetConversation}
+              title="Clear Conversation"
+              disabled={isLoading || messages.length <= 1}
+            >
+              🗑️
             </button>
             <input
               ref={inputRef}

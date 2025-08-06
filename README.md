@@ -1,6 +1,25 @@
-# MindMate - AI-Powered Mental Wellness Companion
+# MindMate
+
+### Light Mode
+
+![MindMate Light Mode](./public/ss1.png)
+_Clean, serene interface with pearl white backgrounds and sage green accents_
+
+### Dark Mode
+
+![MindMate Dark Mode](./public/ss2.png)
+_Elegant dark theme with enhanced readability and atmospheric ambience_-Powered Mental Wellness Companion
 
 A comprehensive mental health chatbot with advanced emotion detection, therapeutic conversations, and a beautiful glassmorphism UI.
+
+**Key UI Features:**
+
+- 🌿 **Glassmorphism Design**: Transparent, frosted glass effects throughout
+- 🎨 **Sage Green Theme**: Calming plant-inspired color palette
+- 💭 **Real-time Emotion Detection**: Live emotion analysis in the sidebar
+- 🎵 **Background Soundscapes**: Therapeutic audio environments
+- 🌙 **Dual Theme Support**: Beautiful light and dark modes
+- ✨ **Smooth Animations**: Gentle transitions and interactive feedback
 
 ## 🌟 Features
 
