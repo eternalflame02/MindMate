@@ -1,0 +1,615 @@
+.emotion-sidebar {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 280px;
+  height: fit-content;
+  max-height: 60vh;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  border-left: var(--glass-border);
+  border-top: var(--glass-border);
+  border-radius: var(--border-radius) 0 0 0;
+  box-shadow: -10px -5px 30px rgba(0, 0, 0, 0.1),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.4);
+  padding: 16px 12px;
+  overflow-y: auto;
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: var(--transform-gpu);
+  will-change: var(--will-change-transform);
+  backface-visibility: hidden;
+}
+
+.emotion-sidebar.hidden {
+  transform: translateY(100%);
+}
+
+.emotion-sidebar.visible {
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+.emotion-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.emotion-sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.emotion-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.emotion-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Header */
+.emotion-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.header-icon {
+  font-size: 24px;
+  animation: brainPulse 3s ease-in-out infinite;
+}
+
+.emotion-sidebar-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(135deg, #2d5016, #4a7c59);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex: 1;
+}
+
+.minimize-btn {
+  background: var(--glass-bg);
+  border: var(--glass-border-strong);
+  border-radius: var(--border-radius-small);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  backdrop-filter: var(--glass-blur);
+  transform: var(--transform-gpu);
+}
+
+.minimize-btn:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-1px) var(--transform-gpu);
+}
+
+/* Collapsible Content */
+.sidebar-content {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  opacity: 1;
+  max-height: 100vh;
+}
+
+.sidebar-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: -10px;
+}
+
+.emotion-sidebar.minimized {
+  height: auto;
+  min-height: auto;
+}
+
+.emotion-sidebar.minimized .sidebar-content {
+  display: none;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Current Emotion Section */
+.current-emotion-section {
+  margin-bottom: 20px;
+}
+
+.current-emotion-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border: var(--glass-border-strong);
+  border-radius: var(--border-radius);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transform: var(--transform-gpu);
+  will-change: var(--will-change-transform);
+}
+
+.current-emotion-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.emotion-icon-large {
+  font-size: 32px;
+  animation: emotionBounce 2s ease-in-out infinite;
+}
+
+.emotion-info {
+  flex: 1;
+}
+
+.emotion-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  text-transform: capitalize;
+  margin-bottom: 2px;
+}
+
+.emotion-subtitle {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.emotion-pulse-indicator {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #4ade80, #22c55e);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Emotion History */
+.emotion-history-section {
+  margin-bottom: 24px;
+}
+
+.emotion-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emotion-history-item {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(248, 255, 248, 0.15) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.emotion-history-item:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(248, 255, 248, 0.25) 100%
+  );
+  transform: translateY(-1px);
+}
+
+.emotion-icon-small {
+  font-size: 18px;
+}
+
+.emotion-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.conversation-snippet {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.3;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border-left: 2px solid rgba(76, 175, 80, 0.4);
+}
+
+.emotion-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emotion-name-small {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.8);
+  text-transform: capitalize;
+}
+
+.emotion-time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.no-history-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.no-history-icon {
+  font-size: 24px;
+  opacity: 0.7;
+}
+
+.no-history-text {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.confidence-indicator {
+  width: 40px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.confidence-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Wellness Tips */
+.wellness-tips-section {
+  margin-top: 16px;
+}
+
+.wellness-tip-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border: var(--glass-border-strong);
+  border-radius: var(--border-radius);
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  transform: var(--transform-gpu);
+  will-change: var(--will-change-transform);
+}
+
+.tip-icon {
+  font-size: 20px;
+  animation: tipGlow 3s ease-in-out infinite;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  margin-bottom: 4px;
+}
+
+.tip-description {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  line-height: 1.4;
+}
+
+.tip-progress {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.progress-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  transform: scale(1.2);
+}
+
+/* Mood Trends */
+.mood-trends-section {
+  margin-bottom: 20px;
+}
+
+.mood-trend-chart {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  height: 80px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(248, 255, 248, 0.15) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.mood-bar-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.mood-bar {
+  width: 100%;
+  min-height: 8px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  animation: barGrow 0.5s ease-out;
+  cursor: pointer;
+}
+
+.mood-bar:hover {
+  transform: scaleY(1.1);
+  filter: brightness(1.1);
+}
+
+.day-label {
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 500;
+}
+
+.mood-trend-summary {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(248, 255, 248, 0.1) 100%
+  );
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trend-icon {
+  font-size: 14px;
+}
+
+.trend-text {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+/* Toggle Button */
+.sidebar-toggle {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  transform: translateX(-50%);
+}
+
+.toggle-btn {
+  width: 60px;
+  height: 40px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  border: var(--glass-border);
+  border-bottom: none;
+  border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  transform: var(--transform-gpu);
+  will-change: var(--will-change-transform);
+}
+
+.toggle-btn:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-2px) var(--transform-gpu);
+}
+
+.toggle-icon {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease;
+  transform: rotate(-90deg);
+}
+
+.toggle-icon.minimized {
+  transform: rotate(90deg);
+}
+
+.emotion-sidebar.hidden .toggle-icon {
+  transform: rotate(90deg);
+}
+
+/* Animations */
+@keyframes brainPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes emotionBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tipGlow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--final-height, 20%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .emotion-sidebar {
+    width: 280px;
+    padding: 16px;
+  }
+
+  .emotion-sidebar-header h3 {
+    font-size: 16px;
+  }
+
+  .current-emotion-card {
+    padding: 12px;
+  }
+
+  .emotion-icon-large {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emotion-sidebar {
+    width: 100vw;
+    left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .emotion-sidebar.hidden {
+    transform: translateY(100%);
+  }
+
+  .emotion-sidebar.visible {
+    transform: translateY(0);
+  }
+
+  .sidebar-toggle {
+    left: 50%;
+    top: -40px;
+    transform: translateX(-50%);
+  }
+
+  .toggle-btn {
+    width: 60px;
+    height: 40px;
+    border-radius: 12px 12px 0 0;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .toggle-icon {
+    transform: rotate(90deg);
+  }
+
+  .emotion-sidebar.hidden .toggle-icon {
+    transform: rotate(-90deg);
+  }
+}

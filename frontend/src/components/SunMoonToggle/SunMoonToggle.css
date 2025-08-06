@@ -1,0 +1,561 @@
+/* Enhanced Toggle Container for Animations */
+.sun-moon-toggle-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 120px;
+  height: 120px;
+  overflow: visible; /* Allow elements to move outside */
+}
+
+/* Main Toggle Button */
+.theme-toggle-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  position: relative;
+  overflow: visible; /* Allow animations to extend */
+  transition: all 0.3s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+.theme-toggle-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Sun Loader with Enhanced Animations */
+.sun-loader {
+  height: 80px;
+  width: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+  border: 3px solid #FFFF99;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.6),
+    0 0 40px rgba(255, 165, 0, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Sun Core - Inner Glow */
+.sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+  animation: sunPulse 2s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { 
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Sun Falling Animation (Sunset) */
+.sun-loader.falling {
+  animation: sunFalling 1.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@keyframes sunFalling {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    transform: translate(-50%, 100px) scale(0.8);
+    opacity: 0.7;
+    filter: brightness(0.7) sepia(0.3);
+  }
+  100% {
+    transform: translate(-50%, 200px) scale(0.5);
+    opacity: 0;
+    filter: brightness(0.5) sepia(0.5);
+  }
+}
+
+/* Sun Rising Animation (Sunrise) */
+.sun-loader.rising {
+  animation: sunRising 1.2s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+  transform: translate(-50%, 200px) scale(0.5);
+  opacity: 0;
+}
+
+@keyframes sunRising {
+  0% {
+    transform: translate(-50%, 200px) scale(0.5);
+    opacity: 0;
+    filter: brightness(0.5) sepia(0.5);
+  }
+  50% {
+    transform: translate(-50%, 50px) scale(0.8);
+    opacity: 0.7;
+    filter: brightness(0.8) sepia(0.2);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Moon Loader */
+.moon-loader {
+  height: 80px;
+  width: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 50%, #808080 100%);
+  border: 3px solid #E6E6FA;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -200px);
+  opacity: 0;
+  box-shadow: 
+    0 0 25px rgba(192, 192, 192, 0.4),
+    0 0 45px rgba(169, 169, 169, 0.3),
+    inset 0 0 20px rgba(230, 230, 250, 0.1);
+  z-index: 1;
+}
+
+/* Moon Core */
+.moon-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 230, 250, 0.3) 0%, transparent 70%);
+  animation: moonGlow 3s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% { 
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Moon Rising Animation */
+.moon-loader.rising {
+  animation: moonRising 1.2s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+}
+
+@keyframes moonRising {
+  0% {
+    transform: translate(-50%, -200px) scale(0.6);
+    opacity: 0;
+    filter: brightness(0.3);
+  }
+  50% {
+    transform: translate(-50%, -100px) scale(0.8);
+    opacity: 0.7;
+    filter: brightness(0.7);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Moon Falling Animation */
+.moon-loader.falling {
+  animation: moonFalling 1.2s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@keyframes moonFalling {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, 80px) scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, 180px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Enhanced Celestial Emoji Animations */
+.celestial-emoji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  z-index: 3;
+  transition: all 0.5s ease;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+}
+
+/* Hide/show emojis during transitions */
+.sun-loader.falling .celestial-emoji {
+  animation: fadeOut 1.5s ease-out forwards;
+}
+
+.moon-loader.rising .celestial-emoji {
+  animation: fadeIn 1.2s ease-in forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Traditional Sun Rays */
+.sun-rays {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: -10px;
+  left: -10px;
+  z-index: 0;
+}
+
+.ray {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: linear-gradient(to bottom, #FFD700, transparent);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-toggle-btn.light-mode .ray {
+  opacity: 1;
+  animation: rayPulse 2s ease-in-out infinite;
+}
+
+/* Traditional Ray Animations During Transition */
+.theme-toggle-btn.sunset .ray {
+  animation: rayFadeOut 1.5s ease-out forwards;
+}
+
+.theme-toggle-btn.moonrise .ray {
+  animation: rayFadeIn 1.2s ease-in forwards;
+}
+
+@keyframes rayFadeOut {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes rayFadeIn {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 0.6; transform: scale(1); }
+}
+
+/* Ray Positioning */
+.ray.ray-1 { top: 5px; left: 50%; transform: translateX(-50%); }
+.ray.ray-2 { top: 15px; right: 15px; transform: rotate(45deg); }
+.ray.ray-3 { top: 50%; right: 5px; transform: translateY(-50%) rotate(90deg); }
+.ray.ray-4 { bottom: 15px; right: 15px; transform: rotate(135deg); }
+.ray.ray-5 { bottom: 5px; left: 50%; transform: translateX(-50%) rotate(180deg); }
+.ray.ray-6 { bottom: 15px; left: 15px; transform: rotate(225deg); }
+.ray.ray-7 { top: 50%; left: 5px; transform: translateY(-50%) rotate(270deg); }
+.ray.ray-8 { top: 15px; left: 15px; transform: rotate(315deg); }
+
+@keyframes rayPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Moon Craters */
+.moon-craters {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 4;
+}
+
+.theme-toggle-btn.dark-mode .moon-craters {
+  opacity: 0.4;
+}
+
+.crater {
+  position: absolute;
+  background: rgba(150, 150, 200, 0.3);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(100, 100, 150, 0.5);
+}
+
+.crater.crater-1 { width: 6px; height: 6px; top: 25px; left: 30px; }
+.crater.crater-2 { width: 4px; height: 4px; top: 40px; right: 25px; }
+.crater.crater-3 { width: 3px; height: 3px; bottom: 30px; left: 35px; }
+
+/* Subtle God Rays Emanating from Component */
+.god-rays-origin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.ray-line {
+  position: absolute;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 215, 0, 0.15) 0%, /* Much more subtle */
+    rgba(255, 215, 0, 0.08) 30%, /* Gentle visibility */
+    rgba(255, 215, 0, 0.04) 70%, /* Whisper fade */
+    transparent 100%
+  );
+  width: 3px; /* Thinner rays */
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  opacity: 0.3; /* Much more subtle */
+  filter: blur(1px) drop-shadow(0 0 2px rgba(255, 215, 0, 0.1)); /* Gentle glow */
+  transition: all 0.5s ease;
+}
+
+/* Light Mode God Rays */
+.theme-toggle-btn.light-mode .ray-line {
+  opacity: 0.3;
+  animation: subtleRayAnimation 8s ease-in-out infinite;
+  background: linear-gradient(
+    to bottom,
+    var(--god-ray-color, rgba(255, 215, 0, 0.15)) 0%,
+    rgba(255, 215, 0, 0.08) 30%,
+    rgba(255, 215, 0, 0.04) 70%,
+    transparent 100%
+  );
+}
+
+/* God Ray Positioning */
+.ray-line.ray-1 {
+  width: 4px; height: 150px; top: -75px; left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  animation-delay: 0s;
+  --ray-rotation: 0deg;
+}
+
+.ray-line.ray-2 {
+  width: 3px; height: 120px; top: -60px; left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  animation-delay: 0.2s;
+  --ray-rotation: 45deg;
+}
+
+.ray-line.ray-3 {
+  width: 4px; height: 150px; top: -75px; left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+  animation-delay: 0.4s;
+  --ray-rotation: 90deg;
+}
+
+.ray-line.ray-4 {
+  width: 3px; height: 130px; top: -65px; left: 50%;
+  transform: translateX(-50%) rotate(135deg);
+  animation-delay: 0.6s;
+  --ray-rotation: 135deg;
+}
+
+.ray-line.ray-5 {
+  width: 4px; height: 150px; top: -75px; left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  animation-delay: 0.8s;
+  --ray-rotation: 180deg;
+}
+
+.ray-line.ray-6 {
+  width: 3px; height: 110px; top: -55px; left: 50%;
+  transform: translateX(-50%) rotate(225deg);
+  animation-delay: 1s;
+  --ray-rotation: 225deg;
+}
+
+.ray-line.ray-7 {
+  width: 4px; height: 150px; top: -75px; left: 50%;
+  transform: translateX(-50%) rotate(270deg);
+  animation-delay: 1.2s;
+  --ray-rotation: 270deg;
+}
+
+.ray-line.ray-8 {
+  width: 3px; height: 140px; top: -70px; left: 50%;
+  transform: translateX(-50%) rotate(315deg);
+  animation-delay: 1.4s;
+  --ray-rotation: 315deg;
+}
+
+@keyframes subtleRayAnimation {
+  0%, 100% { 
+    opacity: 0.2;
+    transform: translateX(-50%) rotate(var(--ray-rotation, 0deg)) scale(0.9);
+    filter: brightness(1) blur(1px);
+  }
+  50% { 
+    opacity: 0.4;
+    transform: translateX(-50%) rotate(var(--ray-rotation, 0deg)) scale(1);
+    filter: brightness(1.2) blur(1px);
+  }
+}
+
+/* Dark Mode Moonlight Rays (Even More Subtle) */
+.theme-toggle-btn.dark-mode .ray-line {
+  background: linear-gradient(
+    to bottom,
+    var(--god-ray-color, rgba(173, 216, 230, 0.12)) 0%, /* Subtle moonlight */
+    rgba(200, 200, 255, 0.06) 30%, /* Gentle beam */
+    rgba(173, 216, 230, 0.03) 70%, /* Whisper fade */
+    transparent 100%
+  );
+  opacity: 0.25; /* Very subtle moonlight rays */
+  filter: blur(1.5px) drop-shadow(0 0 3px rgba(173, 216, 230, 0.08));
+  animation: moonrayAnimation 4s ease-in-out infinite;
+}
+
+@keyframes moonrayAnimation {
+  0%, 100% { 
+    opacity: 0.15;
+    transform: translateX(-50%) rotate(var(--ray-rotation, 0deg)) scale(0.8);
+    filter: brightness(0.8) blur(1.5px);
+  }
+  50% { 
+    opacity: 0.3;
+    transform: translateX(-50%) rotate(var(--ray-rotation, 0deg)) scale(1);
+    filter: brightness(1.1) blur(1.5px);
+  }
+}
+
+/* Sky Gradient During Transition */
+.sky-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.8s ease;
+}
+
+/* Sunset Sky Gradient */
+.theme-toggle-btn.sunset .sky-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 94, 77, 0.1) 0%,    /* Sunset orange */
+    rgba(255, 154, 0, 0.08) 30%,   /* Golden hour */
+    rgba(255, 206, 84, 0.06) 60%,  /* Warm yellow */
+    rgba(74, 144, 226, 0.04) 100%  /* Evening blue */
+  );
+  opacity: 1;
+  animation: sunsetGradient 2s ease-in-out;
+}
+
+/* Moonrise Sky Gradient */
+.theme-toggle-btn.moonrise .sky-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(25, 25, 112, 0.08) 0%,    /* Midnight blue */
+    rgba(72, 61, 139, 0.06) 40%,   /* Dark slate blue */
+    rgba(106, 90, 205, 0.04) 80%,  /* Slate blue */
+    rgba(30, 30, 30, 0.02) 100%    /* Deep night */
+  );
+  opacity: 1;
+  animation: moonriseGradient 1.5s ease-in-out;
+}
+
+@keyframes sunsetGradient {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes moonriseGradient {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Enhanced Hover Effects */
+.theme-toggle-btn:hover .sun-loader {
+  box-shadow: 
+    0 0 30px rgba(255, 215, 0, 0.8),
+    0 0 60px rgba(255, 165, 0, 0.5),
+    inset 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle-btn.dark-mode:hover .moon-loader {
+  box-shadow: 
+    0 0 35px rgba(192, 192, 192, 0.6),
+    0 0 70px rgba(169, 169, 169, 0.4),
+    inset 0 0 25px rgba(230, 230, 250, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sun-moon-toggle-container {
+    top: 15px;
+    right: 15px;
+    width: 100px;
+    height: 100px;
+  }
+  
+  .theme-toggle-btn {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .sun-loader, .moon-loader {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .celestial-emoji {
+    font-size: 20px;
+  }
+  
+  .god-rays-origin {
+    width: 200px;
+    height: 200px;
+  }
+}

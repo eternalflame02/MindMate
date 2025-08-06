@@ -1,0 +1,223 @@
+.emotion-display {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateX(100px) scale(0.8);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.emotion-display.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+.emotion-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  min-width: 280px;
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(144, 198, 149, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.emotion-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-green), var(--light-green));
+  box-shadow: 0 8px 24px rgba(144, 198, 149, 0.3);
+  flex-shrink: 0;
+}
+
+.icon-main {
+  font-size: 28px;
+  z-index: 2;
+  position: relative;
+  animation: gentleFloat 2s ease-in-out infinite;
+}
+
+.icon-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+  top: 20%;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+  top: 60%;
+  right: 25%;
+  animation-delay: 1s;
+}
+
+.particle:nth-child(3) {
+  bottom: 30%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+.emotion-text {
+  flex: 1;
+}
+
+.emotion-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  text-transform: capitalize;
+}
+
+.emotion-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .emotion-display {
+    top: 80px;
+    right: 20px;
+    left: 20px;
+  }
+
+  .emotion-content {
+    min-width: auto;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .emotion-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .icon-main {
+    font-size: 24px;
+  }
+
+  .emotion-name {
+    font-size: 16px;
+  }
+
+  .emotion-description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emotion-display {
+    top: 70px;
+    right: 15px;
+    left: 15px;
+  }
+
+  .emotion-content {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .emotion-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .icon-main {
+    font-size: 22px;
+  }
+
+  .emotion-name {
+    font-size: 15px;
+  }
+
+  .emotion-description {
+    font-size: 12px;
+  }
+}
+
+/* Entrance animation variations based on emotion */
+.emotion-display[data-emotion="happy"] {
+  animation: bounceIn 0.6s ease-out;
+}
+
+.emotion-display[data-emotion="sad"] {
+  animation: slideInSlow 0.8s ease-out;
+}
+
+.emotion-display[data-emotion="excited"] {
+  animation: bounceIn 0.4s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateX(100px) scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-10px) scale(1.05);
+  }
+  70% {
+    transform: translateX(5px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideInSlow {
+  0% {
+    opacity: 0;
+    transform: translateX(100px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}

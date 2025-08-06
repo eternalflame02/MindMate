@@ -1,0 +1,179 @@
+.glass-button {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-small);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  box-shadow: 0 4px 16px var(--shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.glass-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease-out, height 0.6s ease-out;
+  pointer-events: none;
+}
+
+.glass-button:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+.glass-button.primary {
+  color: var(--accent-green);
+}
+
+.glass-button.secondary {
+  color: var(--text-secondary);
+}
+
+.button-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(144, 198, 149, 0.1),
+    rgba(184, 212, 186, 0.1)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Hover effects */
+.glass-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(139, 195, 74, 0.3) 50%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  border-color: rgba(139, 195, 74, 0.6);
+  box-shadow: 0 8px 32px var(--shadow-medium),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 0 24px rgba(139, 195, 74, 0.2);
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-button:hover:not(:disabled) .button-ripple {
+  opacity: 1;
+}
+
+.glass-button.primary:hover:not(:disabled) {
+  color: var(--light-green);
+  border-color: rgba(144, 198, 149, 0.3);
+}
+
+/* Active state */
+.glass-button:active:not(:disabled) {
+  transform: translateY(0px) scale(0.98);
+  transition: transform 0.1s ease;
+  animation: buttonPress 0.3s ease;
+}
+
+/* Disabled state */
+.glass-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.glass-button:disabled:hover {
+  transform: none;
+  box-shadow: 0 4px 16px var(--shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Focus state */
+.glass-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(144, 198, 149, 0.3), 0 4px 16px var(--shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Size variants */
+.glass-button.small {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.glass-button.large {
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+/* Icon button specific styling */
+.glass-button.icon {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .glass-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .glass-button.small {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .glass-button.large {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+}
+
+/* Animation for button press effect */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

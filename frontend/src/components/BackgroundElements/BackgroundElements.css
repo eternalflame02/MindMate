@@ -1,0 +1,216 @@
+.background-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Floating particles */
+.particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0);
+  }
+  10% {
+    opacity: 0.3;
+    transform: translateY(90vh) scale(1);
+  }
+  90% {
+    opacity: 0.1;
+    transform: translateY(10vh) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0vh) scale(0);
+  }
+}
+
+/* Plant-themed decorative elements */
+.plant-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.leaf {
+  position: absolute;
+  animation: gentleFloat 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.leaf-1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.leaf-2 {
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+  animation-duration: 8s;
+}
+
+.leaf-3 {
+  bottom: 30%;
+  left: 5%;
+  animation-delay: 4s;
+  animation-duration: 10s;
+}
+
+.vine {
+  position: absolute;
+  animation: gentleSway 8s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+.vine-1 {
+  top: 10%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.vine-2 {
+  bottom: 20%;
+  left: 10%;
+  animation-delay: 3s;
+  animation-duration: 12s;
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  25% {
+    transform: rotate(1deg) translateX(5px);
+  }
+  50% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  75% {
+    transform: rotate(-1deg) translateX(-5px);
+  }
+}
+
+/* Gradient overlays for depth */
+.gradient-overlay {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: gentlePulse 8s ease-in-out infinite;
+}
+
+.gradient-1 {
+  top: 10%;
+  left: 20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(144, 198, 149, 0.1) 0%,
+    transparent 70%
+  );
+  animation-delay: 0s;
+}
+
+.gradient-2 {
+  top: 50%;
+  right: 30%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(184, 212, 186, 0.08) 0%,
+    transparent 70%
+  );
+  animation-delay: 3s;
+}
+
+.gradient-3 {
+  bottom: 20%;
+  left: 40%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(
+    circle,
+    rgba(144, 198, 149, 0.05) 0%,
+    transparent 70%
+  );
+  animation-delay: 6s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leaf {
+    transform: scale(0.8);
+  }
+
+  .vine {
+    transform: scale(0.7);
+  }
+
+  .gradient-overlay {
+    transform: scale(0.6);
+  }
+
+  .particle {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaf {
+    transform: scale(0.6);
+  }
+
+  .vine {
+    transform: scale(0.5);
+  }
+
+  .gradient-overlay {
+    transform: scale(0.4);
+  }
+
+  .particle {
+    width: 2px;
+    height: 2px;
+  }
+}
+
+/* Performance optimizations */
+.background-elements * {
+  will-change: transform, opacity;
+}
+
+/* Reduce animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .leaf,
+  .vine,
+  .gradient-overlay {
+    animation-duration: 20s;
+    animation-iteration-count: 1;
+  }
+}

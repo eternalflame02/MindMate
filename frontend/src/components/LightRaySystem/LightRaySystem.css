@@ -1,0 +1,416 @@
+.light-ray-system {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Main God Ray System with stronger visibility */
+.light-ray-system::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 300px;
+  height: 180vh;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(248, 250, 252, 0.12) 25%,
+    rgba(255, 253, 240, 0.08) 50%,
+    rgba(248, 250, 252, 0.05) 75%,
+    transparent 100%
+  );
+  transform: rotate(135deg);
+  transform-origin: top right;
+  animation: mainGodRayPulse 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.light-ray-system::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  right: -5%;
+  width: 200px;
+  height: 160vh;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(248, 250, 252, 0.08) 40%,
+    rgba(255, 253, 240, 0.06) 70%,
+    transparent 100%
+  );
+  transform: rotate(140deg);
+  transform-origin: top right;
+  animation: secondaryGodRayPulse 10s ease-in-out infinite 3s;
+  pointer-events: none;
+}
+
+/* Additional prominent rays */
+.light-ray {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: top right;
+}
+
+.primary-ray {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(248, 250, 252, 0.08) 60%,
+    transparent 100%
+  );
+}
+
+.ray-1 {
+  top: -25%;
+  right: -15%;
+  width: 180px;
+  height: 140vh;
+  transform: rotate(130deg);
+  animation: tertiaryRayPulse 12s ease-in-out infinite 5s;
+}
+
+.ray-2 {
+  top: -10%;
+  right: -40px;
+  width: 80px;
+  height: 115vh;
+  transform: rotate(42deg);
+  animation: prominentRayPulse 12s ease-in-out infinite 3s;
+}
+
+.ray-3 {
+  top: -15%;
+  right: -60px;
+  width: 120px;
+  height: 125vh;
+  transform: rotate(22deg);
+  animation: godRayPulse 12s ease-in-out infinite 4s;
+}
+
+/* Secondary subtle rays */
+.secondary-ray {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 248, 220, 0.08) 50%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+.ray-4 {
+  top: -10%;
+  right: 5%;
+  width: 40px;
+  height: 110vh;
+  transform: rotate(30deg);
+  animation: godRayPulse 15s ease-in-out infinite 1s;
+}
+
+.ray-5 {
+  top: -30%;
+  right: -20%;
+  width: 50px;
+  height: 130vh;
+  transform: rotate(20deg);
+  animation: godRayPulse 18s ease-in-out infinite 6s;
+}
+
+.ray-6 {
+  top: -5%;
+  right: 10%;
+  width: 30px;
+  height: 105vh;
+  transform: rotate(32deg);
+  animation: godRayPulse 14s ease-in-out infinite 3s;
+}
+
+/* Lens flare effects */
+.lens-flare {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 220, 0.3) 0%,
+    rgba(255, 248, 220, 0.1) 40%,
+    transparent 70%
+  );
+  animation: lensFlareShimmer 6s ease-in-out infinite;
+}
+
+.flare-1 {
+  top: 8%;
+  right: 12%;
+  width: 120px;
+  height: 120px;
+  animation-delay: 0s;
+}
+
+.flare-2 {
+  top: 15%;
+  right: 8%;
+  width: 80px;
+  height: 80px;
+  animation-delay: 2s;
+}
+
+.flare-3 {
+  top: 5%;
+  right: 18%;
+  width: 60px;
+  height: 60px;
+  animation-delay: 4s;
+}
+
+/* Light source indicator */
+.light-source {
+  position: absolute;
+  top: 2%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 220, 0.4) 0%,
+    rgba(255, 248, 220, 0.2) 30%,
+    rgba(255, 248, 220, 0.1) 60%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: lightSourcePulse 10s ease-in-out infinite;
+}
+
+/* Ambient light overlay */
+.ambient-light {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse 80% 60% at 85% 20%,
+    rgba(255, 248, 220, 0.08) 0%,
+    rgba(255, 248, 220, 0.04) 40%,
+    transparent 80%
+  );
+  animation: ambientLightShift 20s ease-in-out infinite;
+}
+
+/* Enhanced god ray animations with stronger visibility */
+@keyframes mainGodRayPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: rotate(135deg) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(135deg) scale(1.08);
+  }
+}
+
+@keyframes secondaryGodRayPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: rotate(140deg) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: rotate(140deg) scale(1.06);
+  }
+}
+
+@keyframes tertiaryRayPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: rotate(130deg) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: rotate(130deg) scale(1.04);
+  }
+}
+
+@keyframes primaryGodRay {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.05);
+  }
+}
+
+@keyframes secondaryGodRay {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: rotate(50deg) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(50deg) scale(1.08);
+  }
+}
+
+@keyframes prominentRayPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: var(--ray-rotation, rotate(45deg)) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: var(--ray-rotation, rotate(45deg)) scale(1.1);
+  }
+}
+
+@keyframes godRayPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: rotate(var(--base-rotation, 25deg)) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: rotate(var(--base-rotation, 25deg)) scale(1.05);
+  }
+}
+
+@keyframes lensFlareShimmer {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes lightSourcePulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes ambientLightShift {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    opacity: 0.4;
+    transform: translateX(-10px) translateY(5px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(5px) translateY(-10px);
+  }
+  75% {
+    opacity: 0.5;
+    transform: translateX(-5px) translateY(8px);
+  }
+}
+
+/* Alternative left-side god rays for variety */
+.light-ray-system.left-rays .light-ray {
+  transform-origin: top left;
+}
+
+.light-ray-system.left-rays .ray-1 {
+  left: -10%;
+  right: auto;
+  transform: rotate(-25deg);
+}
+
+.light-ray-system.left-rays .ray-2 {
+  left: -5%;
+  right: auto;
+  transform: rotate(-28deg);
+}
+
+.light-ray-system.left-rays .ray-3 {
+  left: -15%;
+  right: auto;
+  transform: rotate(-22deg);
+}
+
+.light-ray-system.left-rays .light-source {
+  left: 8%;
+  right: auto;
+}
+
+.light-ray-system.left-rays .ambient-light {
+  left: 0;
+  right: auto;
+  background: radial-gradient(
+    ellipse 80% 60% at 15% 20%,
+    rgba(255, 248, 220, 0.08) 0%,
+    rgba(255, 248, 220, 0.04) 40%,
+    transparent 80%
+  );
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .light-ray {
+    width: 60px;
+  }
+
+  .ray-1 {
+    width: 50px;
+  }
+  .ray-2 {
+    width: 40px;
+  }
+  .ray-3 {
+    width: 60px;
+  }
+
+  .lens-flare {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .light-source {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .light-ray {
+    opacity: 0.5;
+  }
+
+  .lens-flare {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .light-source {
+    width: 80px;
+    height: 80px;
+  }
+}

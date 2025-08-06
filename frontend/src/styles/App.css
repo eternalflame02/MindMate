@@ -1,0 +1,396 @@
+/* Enhanced CSS Variables with Sage Green Integration */
+:root {
+  --bg-primary: rgba(253, 253, 248, 1);
+  --bg-glass: rgba(255, 255, 255, 0.12);
+  --text-primary: rgba(51, 51, 51, 0.9);
+  --text-secondary: rgba(102, 102, 102, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+  /* Sage green accent colors */
+  --sage-primary: rgba(134, 183, 134, 0.9);
+  --sage-secondary: rgba(134, 183, 134, 0.6);
+  --sage-light: rgba(134, 183, 134, 0.3);
+
+  /* Particle colors */
+  --particle-sage: rgba(134, 183, 134, 0.6);
+  --particle-cherry: rgba(255, 182, 193, 0.7);
+
+  /* God rays */
+  --godray-primary: rgba(255, 255, 255, 0.15);
+  --godray-secondary: rgba(248, 250, 252, 0.08);
+
+  /* Glassmorphism Properties */
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(248, 255, 248, 0.2) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(248, 255, 248, 0.3) 100%
+  );
+  --glass-border-strong: 1px solid rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(15px);
+  --glass-blur-strong: blur(20px);
+  --glass-shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+  /* Consistent Border Radius */
+  --border-radius: 16px;
+  --border-radius-small: 8px;
+  --border-radius-large: 24px;
+
+  /* Color Variables */
+  --pearl-white: #fefffe;
+  --soft-green: #f8fff8;
+  --gradient-pearl-mint: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(248, 255, 248, 0.25) 100%
+  );
+
+  /* Performance Optimizations */
+  --transform-gpu: translate3d(0, 0, 0);
+  --will-change-transform: transform, opacity;
+
+  /* God Rays */
+  --god-ray-color: rgba(255, 255, 255, 0.8);
+  --god-ray-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+
+  /* Particle System */
+  --particle-color: rgba(255, 255, 255, 0.6);
+  --particle-glow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+  --bg-primary: rgba(18, 18, 24, 1);
+  --bg-glass: rgba(40, 44, 52, 0.15);
+  --text-primary: rgba(220, 220, 230, 0.95);
+  --text-secondary: rgba(180, 185, 200, 0.8);
+  --glass-border: rgba(100, 110, 140, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
+
+  /* Sage green in dark mode */
+  --sage-primary: rgba(134, 183, 134, 0.8);
+  --sage-secondary: rgba(134, 183, 134, 0.4);
+  --sage-light: rgba(134, 183, 134, 0.2);
+
+  /* Particle colors - darker variants */
+  --particle-sage: rgba(100, 140, 120, 0.4);
+  --particle-cherry: rgba(180, 120, 140, 0.5);
+
+  /* God rays - moonlight effect */
+  --godray-primary: rgba(200, 200, 255, 0.08);
+  --godray-secondary: rgba(180, 190, 255, 0.04);
+
+  /* Glassmorphism Properties - Dark Mode */
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(45, 55, 72, 0.25) 0%,
+    rgba(26, 32, 44, 0.2) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    135deg,
+    rgba(45, 55, 72, 0.4) 0%,
+    rgba(26, 32, 44, 0.35) 100%
+  );
+  --glass-border-strong: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* Color Variables - Dark Mode */
+  --pearl-white: #1a202c;
+  --soft-green: #2d3748;
+  --gradient-pearl-mint: linear-gradient(
+    135deg,
+    rgba(45, 55, 72, 0.3) 0%,
+    rgba(26, 32, 44, 0.25) 100%
+  );
+
+  /* God Rays - Dark Mode */
+  --god-ray-color: rgba(100, 116, 139, 0.6);
+  --god-ray-shadow: 0 0 20px rgba(100, 116, 139, 0.3);
+
+  /* Particle System - Dark Mode */
+  --particle-color: rgba(148, 163, 184, 0.4);
+  --particle-glow: 0 0 6px rgba(148, 163, 184, 0.2);
+}
+
+/* Simplified Main God Rays - Fixed Top-Right Origin */
+.main-god-rays {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  background: conic-gradient(
+    from 135deg at 95% 5%,
+    /* Fixed top-right position */ transparent 0deg,
+    rgba(255, 215, 0, 0.03) 8deg,
+    /* Subtle golden rays */ transparent 16deg,
+    rgba(255, 215, 0, 0.02) 24deg,
+    transparent 32deg,
+    rgba(255, 215, 0, 0.04) 40deg,
+    transparent 48deg,
+    rgba(255, 215, 0, 0.02) 56deg,
+    transparent 64deg,
+    rgba(255, 215, 0, 0.03) 72deg,
+    transparent 80deg
+  );
+  animation: godRayRotation 120s linear infinite;
+  opacity: 0.4;
+  filter: blur(3px);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Dark mode moonlight rays */
+[data-theme="dark"] .main-god-rays {
+  background: conic-gradient(
+    from 135deg at 95% 5%,
+    transparent 0deg,
+    rgba(173, 216, 230, 0.02) 8deg,
+    /* Subtle moonbeams */ transparent 16deg,
+    rgba(200, 200, 255, 0.015) 24deg,
+    transparent 32deg,
+    rgba(173, 216, 230, 0.025) 40deg,
+    transparent 48deg,
+    rgba(200, 200, 255, 0.012) 56deg,
+    transparent 64deg
+  );
+  opacity: 0.25;
+  filter: blur(4px);
+}
+
+@keyframes godRayRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Global Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border: var(--glass-border-strong);
+  border-radius: var(--border-radius);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+.glass-button {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--border-radius-small);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.glass-button:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+/* Performance Optimization Classes */
+.gpu-accelerated {
+  transform: var(--transform-gpu);
+  will-change: var(--will-change-transform);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.app {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    135deg,
+    var(--pearl-white) 0%,
+    var(--soft-green) 100%
+  );
+}
+
+.app-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 20px;
+  transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-container.with-sidebar {
+  margin-bottom: 120px;
+}
+
+.app-header {
+  text-align: center;
+  padding: 15px 0;
+  animation: fadeInUp 0.8s ease-out;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--border-radius);
+  border: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow);
+}
+
+.app-title {
+  font-family: "Comfortaa", "Nunito", "Inter", sans-serif;
+  font-size: clamp(28px, 5vw, 32px);
+  font-weight: 400;
+  background: linear-gradient(
+    135deg,
+    rgba(72, 122, 72, 0.9) 0%,
+    rgba(134, 183, 134, 0.8) 50%,
+    rgba(156, 175, 136, 0.9) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 8px rgba(134, 183, 134, 0.3);
+  position: relative;
+}
+
+.app-title::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-radius: 8px;
+  pointer-events: none;
+  animation: titleGlow 4s ease-in-out infinite;
+}
+
+.app-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-secondary);
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Sidebar toggle for mobile */
+.sidebar-toggle-mobile {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-strong);
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-toggle-mobile:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 45px rgba(31, 38, 135, 0.4);
+}
+
+.sidebar-toggle-mobile:active {
+  transform: scale(0.95);
+}
+
+/* Title animation */
+@keyframes titleGlow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .app-container.with-sidebar {
+    margin-bottom: 80px;
+  }
+
+  .app-header {
+    padding: 15px 0;
+  }
+
+  .sidebar-toggle-mobile {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .app-container.with-sidebar {
+    margin-bottom: 60px;
+  }
+
+  .app-header {
+    padding: 10px 0;
+  }
+
+  .sidebar-toggle-mobile {
+    width: 50px;
+    height: 50px;
+    bottom: 15px;
+    right: 15px;
+    font-size: 20px;
+  }
+}
+
+/* Apply sage green accents throughout the app */
+.message-bubble.user {
+  border-left: 3px solid var(--sage-primary);
+}
+
+.emotion-display {
+  color: var(--sage-primary);
+}
+
+.wellness-tip {
+  border-left: 2px solid var(--sage-light);
+}

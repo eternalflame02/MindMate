@@ -1,0 +1,208 @@
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.loading-container.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 255, 248, 0.9) 100%
+  );
+  backdrop-filter: blur(20px);
+  z-index: 9998;
+}
+
+.loading-container.inline {
+  min-height: 100px;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-content.small {
+  gap: 8px;
+}
+
+.loading-content.large {
+  gap: 24px;
+}
+
+.zen-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-content.small .zen-spinner {
+  width: 40px;
+  height: 40px;
+}
+
+.loading-content.large .zen-spinner {
+  width: 120px;
+  height: 120px;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 20px;
+  animation: leafSpin 3s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.loading-content.small .leaf {
+  font-size: 14px;
+}
+
+.loading-content.large .leaf {
+  font-size: 28px;
+}
+
+.leaf-1 {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0s;
+}
+
+.leaf-2 {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  animation-delay: 0.75s;
+}
+
+.leaf-3 {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 1.5s;
+}
+
+.leaf-4 {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  animation-delay: 2.25s;
+}
+
+.loading-message {
+  margin: 0;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+  text-align: center;
+  background: linear-gradient(135deg, #2d5016, #4a7c59);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loading-content.small .loading-message {
+  font-size: 14px;
+}
+
+.loading-content.large .loading-message {
+  font-size: 18px;
+}
+
+@keyframes leafSpin {
+  0% {
+    transform: rotate(0deg) translateX(25px) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) translateX(25px) rotate(-360deg);
+    opacity: 1;
+  }
+}
+
+.loading-content.small .leaf {
+  animation: leafSpinSmall 3s linear infinite;
+}
+
+.loading-content.large .leaf {
+  animation: leafSpinLarge 3s linear infinite;
+}
+
+@keyframes leafSpinSmall {
+  0% {
+    transform: rotate(0deg) translateX(15px) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) translateX(15px) rotate(-360deg);
+    opacity: 1;
+  }
+}
+
+@keyframes leafSpinLarge {
+  0% {
+    transform: rotate(0deg) translateX(35px) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) translateX(35px) rotate(-360deg);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    animation: leafFade 2s ease-in-out infinite;
+  }
+
+  @keyframes leafFade {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
